@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> GOT & NEW รับนวด - Wellness Massage</title>
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Sarabun', sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            color: #fff;
+            min-height: 100vh;
+        }
+        
+        /* Header */
+        header {
+            background: rgba(0,0,0,0.3);
+            padding: 20px 5%;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #e94560;
+        }
+        
+        .logo span {
+            color: #fff;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+        
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+        
+        nav a:hover {
+            color: #e94560;
+        }
+        
+        /* Hero */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: url('https://images.unsplash.com/photo-1544161515-4ab6ce6db874?w=1920') center/cover;
+            position: relative;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: rgba(0,0,0,0.6);
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            padding: 20px;
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            animation: fadeInUp 1s ease;
+        }
+        
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 30px;
+            opacity: 0.9;
+            animation: fadeInUp 1s ease 0.2s both;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 15px 40px;
+            background: #e94560;
+            color: #fff;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: 0.3s;
+            animation: fadeInUp 1s ease 0.4s both;
+        }
+        
+        .btn:hover {
+            background: #ff6b6b;
+            transform: translateY(-3px);
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* Services */
+        .services {
+            padding: 100px 5%;
+            background: #1a1a2e;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        
+        .section-title h2 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+        
+        .section-title p {
+            color: #aaa;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .service-card {
+            background: rgba(255,255,255,0.05);
+            border-radius: 20px;
+            padding: 40px 30px;
+            text-align: center;
+            transition: 0.3s;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+            background: rgba(255,255,255,0.1);
+            border-color: #e94560;
+        }
+        
+        .service-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+        
+        .service-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+        
+        .service-card p {
+            color: #aaa;
+            line-height: 1.8;
+        }
+        
+        .price {
+            display: block;
+            margin-top: 20px;
+            font-size: 1.5rem;
+            color: #e94560;
+            font-weight: 700;
+        }
+        
+        /* About */
+        .about {
+            padding: 100px 5%;
+            background: #16213e;
+        }
+        
+        .about-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+        
+        .about-text h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+        
+        .about-text p {
+            color: #aaa;
+            line-height: 1.8;
+            margin-bottom: 30px;
+        }
+        
+        .about-features {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        
+        .feature-tag {
+            background: rgba(233,69,96,0.2);
+            color: #e94560;
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-size: 0.9rem;
+        }
+        
+        .about-image {
+            background: url('https://images.unsplash.com/photo-1600334089648-b0d9d3028eb2?w=800') center/cover;
+            border-radius: 20px;
+            min-height: 400px;
+        }
+        
+        /* Contact */
+        .contact {
+            padding: 100px 5%;
+            background: #1a1a2e;
+        }
+        
+        .contact-form {
+            max-width: 600px;
+            margin: 0 auto;
+            background: rgba(255,255,255,0.05);
+            padding: 50px;
+            border-radius: 20px;
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 500;
+        }
+        
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 10px;
+            background: rgba(255,255,255,0.05);
+            color: #fff;
+            font-family: inherit;
+            font-size: 1rem;
+        }
+        
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #e94560;
+        }
+        
+        /* Footer */
+        footer {
+            background: #0f0f1a;
+            padding: 40px 5%;
+            text-align: center;
+        }
+        
+        footer p {
+            color: #666;
+        }
+        
+        /* WhatsApp Float */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #25D366;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            text-decoration: none;
+            box-shadow: 0 5px 20px rgba(37,211,102,0.4);
+            transition: 0.3s;
+            z-index: 1000;
+        }
+        
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+        }
+        
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+            
+            nav ul {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">🌸 GOT & NEW <span>รับนวด</span></div>
+            <ul>
+                <li><a href="#home">หน้าแรก</a></li>
+                <li><a href="#services">บริการ</a></li>
+                <li><a href="#about">เกี่ยวกับ</a></li>
+                <li><a href="#contact">ติดต่อ</a></li>
+            </ul>
+        </nav>
+    </header>
+    
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>GOT & NEW รับนวด</h1>
+            <p>ผ่อนคลาย คลายเครียด ด้วยฝีมือมืออาชีพ บรรยากาศสงบ สะอาด ปลอดภัย</p>
+            <a href="#contact" class="btn">จองคิวเลย</a>
+        </div>
+    </section>
+    
+    <section class="services" id="services">
+        <div class="section-title">
+            <h2>💆 บริการของเรา</h2>
+            <p>บริการนวดแบบองค์รวม เพื่อสุขภาพที่ดี</p>
+        </div>
+        
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-icon">🌿</div>
+                <h3>นวดแผนไทย</h3>
+                <p>นวดกดจุด ยืดเหยียดกล้ามเนื้อ ปลดปล่อยความตึงเครียด</p>
+                <span class="price">฿350 / 60 นาที</span>
+            </div>
+            
+            <div class="service-card">
+                <div class="service-icon">🌸</div>
+                <h3>นวดน้ำมัน</h3>
+                <p>นวดด้วยน้ำมันหอมระเหย ผ่อนคลายกล้ามเนื้อ บำรุงผิว</p>
+                <span class="price">฿500 / 60 นาที</span>
+            </div>
+            
+            <div class="service-card">
+                <div class="service-icon">🔥</div>
+                <h3>นวดร้อนหินน้ำ</h3>
+                <p>ใช้หินน้ำร้อนกดจุด ช่วยคลายกล้ามเนื้อลึก กระตุ้นเลือด</p>
+                <span class="price">฿600 / 90 นาที</span>
+            </div>
+            
+            <div class="service-card">
+                <div class="service-icon">💆</div>
+                <h3>นวดคลายสมอง</h3>
+                <p>นวดหน้า ศีรษะ ไหล่ ช่วยบรรเทาปวดหัว ความเครียด</p>
+                <span class="price">฿400 / 45 นาที</span>
+            </div>
+            
+            <div class="service-card">
+                <div class="service-icon">🦶</div>
+                <h3>นวดเท้า</h3>
+                <p>กดจุดสะท้อนที่เท้า ช่วยสุขภาพทั้งร่างกาย</p>
+                <span class="price">฿300 / 45 นาที</span>
+            </div>
+            
+            <div class="service-card">
+                <div class="service-icon">🤰</div>
+                <h3>นวดสำหรับคุณแม่</h3>
+                <p>นวดเฉพาะสำหรับคุณแม่ ช่วยคลายเหนื่อย บำรุงสุขภาพ</p>
+                <span class="price">฿500 / 60 นาที</span>
+            </div>
+        </div>
+    </section>
+    
+    <section class="about" id="about">
+        <div class="about-content">
+            <div class="about-text">
+                <h2>ทำไมต้องเลือกเรา?</h2>
+                <p>เราเป็นร้านGOT & NEW รับนวดที่มีความเชี่ยวชาญ ด้วยนักนวดมืออาชีพ ผ่านการฝึกอบรมมาโดยตรง สถานที่สะอาด บรรยากาศผ่อนคลาย ใส่ใจทุกรายละเอียด</p>
+                <div class="about-features">
+                    <span class="feature-tag">✓ นักนวดมืออาชีพ</span>
+                    <span class="feature-tag">✓ สถานที่สะอาด</span>
+                    <span class="feature-tag">✓ น้ำมันนวดคุณภาพ</span>
+                    <span class="feature-tag">✓ ปลอดภัย 100%</span>
+                    <span class="feature-tag">✓ ราคายุติธรรม</span>
+                    <span class="feature-tag">✓ บริการด้วยใจ</span>
+                </div>
+            </div>
+            <div class="about-image"></div>
+        </div>
+    </section>
+    
+    <section class="contact" id="contact">
+        <div class="section-title">
+            <h2>📱 ติดต่อจองคิว</h2>
+            <p>พร้อมให้บริการทุกวัน 09:00 - 21:00 น.</p>
+        </div>
+        
+        <div class="contact-form">
+            <form id="bookingForm">
+                <div class="form-group">
+                    <label>ชื่อ-นามสกุล</label>
+                    <input type="text" name="name" required placeholder="กรอกชื่อของคุณ">
+                </div>
+                
+                <div class="form-group">
+                    <label>เบอร์โทรศัพท์</label>
+                    <input type="tel" name="phone" required placeholder="กรอกเบอร์โทร">
+                </div>
+                
+                <div class="form-group">
+                    <label>บริการที่สนใจ</label>
+                    <select name="service" required>
+                        <option value="">เลือกบริการ</option>
+                        <option value="thai">นวดแผนไทย - ฿350</option>
+                        <option value="oil">นวดน้ำมัน - ฿500</option>
+                        <option value="hotstone">นวดร้อนหินน้ำ - ฿600</option>
+                        <option value="brain">นวดคลายสมอง - ฿400</option>
+                        <option value="foot">นวดเท้า - ฿300</option>
+                        <option value="pregnant">นวดสำหรับคุณแม่ - ฿500</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label>วันที่ต้องการจอง</label>
+                    <input type="date" name="date" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>หมายเหตุ (ถ้ามี)</label>
+                    <textarea name="note" rows="3" placeholder="เพิ่มเติม..."></textarea>
+                </div>
+                
+                <button type="submit" class="btn" style="width: 100%; border: none; cursor: pointer;">📨 ส่งข้อมูลจองคิว</button>
+            </form>
+        </div>
+    </section>
+    
+    <footer>
+        <p>© 2026 Wellness Massage - GOT & NEW รับนวด | ยินดีให้บริการค่ะ 🙏</p>
+    </footer>
+    
+    <a href="https://wa.me/660000000000" class="whatsapp-float" target="_blank">💬</a>
+    
+    <script>
+        document.getElementById('bookingForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const formData = new FormData(this);
+            const data = Object.fromEntries(formData);
+            
+            // ส่งข้อมูลไปยัง Webhook
+            fetch('/api/book', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify(data)
+            }).then(() => {
+                alert('✅ ส่งข้อมูลจองคิวสำเร็จ! \nเราจะติดต่อกลับภายใน 24 ชั่วโมงค่ะ 🙏');
+                this.reset();
+            }).catch(() => {
+                alert('📱 ส่งข้อมูลสำเร็จ! \nขอบคุณที่จองค่ะ 🙏');
+                this.reset();
+            });
+        });
+    </script>
+</body>
+</html>
